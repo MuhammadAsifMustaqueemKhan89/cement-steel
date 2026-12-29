@@ -1,0 +1,44 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache & compiled files
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables & secrets (keep .env.example only)
+.env
+.env.*
+!.env.example
+
+# SQLite database files (protect customer data & orders)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+database/store.db
+
+# IDE & editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files, logs & archives
+*.log
+*.tmp
+*.bak
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db

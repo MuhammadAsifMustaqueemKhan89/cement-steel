@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Track Order - PakBuild Cement & Steel{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white mb-4">
+                <div class="text-center mb-4">
+                    <div class="display-5 text-warning mb-2"><i class="bi bi-search"></i></div>
+                    <h3 class="fw-bold mb-1">Track Your Order Status</h3>
+                    <p class="text-muted small">Enter your numeric Order ID to verify order status and details in our database.</p>
+                </div>
+
+                <form action="{{ url_for('website.order_track') }}" method="POST">
+                    <div class="input-group input-group-lg mb-3">
+                        <span class="input-group-text bg-light"><i class="bi bi-hash"></i></span>
+                        <input type="number" class="form-control" name="order_id" placeholder="Enter Order ID (e.g. 1)" required autofocus>
+                        <button class="btn btn-warning fw-bold px-4" type="submit">
+                            Check Status
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            {% if searched %}
+                {% if order %}
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                    <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                        <div>
+                            <span class="text-muted small d-block">Order Record</span>
+                            <h5 class="fw-bold mb-0">#ORD-{{ "%04d" % order.id }}</h5>
+                        </div>
+                        {% if order.status == 'Confirmed' %}
+                            <span class="badge bg-primary px-3 py-2 fs-6">
+                                <i class="bi bi-check-circle-fill me-1"></i> {{ order.status }}
+                            </span>
+                        {% elif order.status == 'Pending Delivery' %}
+                            <span class="badge bg-warning text-dark px-3 py-2 fs-6">
+                                <i class="bi bi-hourglass-split me-1"></i> {{ order.status }}
+                            </span>
+                        {% elif order.status == 'Dispatched' %}
+                            <span class="badge bg-info text-dark px-3 py-2 fs-6">
+                                <i class="bi bi-truck me-1"></i> {{ order.status }}
+                            </span>
+                        {% else %}
+                            <span class="badge bg-success px-3 py-2 fs-6">
+                                <i class="bi bi-patch-check-fill me-1"></i> {{ order.status }}
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="row g-3 mb-3 small">
+                        <div class="col-sm-6">
+                            <strong>Customer:</strong> {{ order.customer_name }}
+                        </div>
+                        <div class="col-sm-6">
+                            <strong>Phone:</strong> {{ order.customer_phone }}
+                        </div>
+                        <div class="col-12">
+                            <strong>Delivery Address:</strong> {{ order.delivery_address }}
+                        </div>
+                        <div class="col-12">
+                            <strong>Order Date:</strong> {{ order.created_at }}
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold border-top pt-3 mb-2">Items:</h6>
+                    <ul class="list-group list-group-flush mb-3">
+                        {% for item in order.order_items %}
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="fw-semibold">{{ item.product_name }}</span>
+                                <small class="text-muted d-block">{{ item.quantity }} x PKR {{ "{:,.0f}".format(item.unit_price) }}</small>
+                            </div>
+                            <span class="fw-bold">PKR {{ "{:,.2f}".format(item.subtotal) }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+                    <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                        <span class="fw-bold">Total Amount:</span>
+                        <span class="fw-extrabold text-warning fs-5">PKR {{ "{:,.2f}".format(order.total_amount) }}</span>
+                    </div>
+                </div>
+                {% else %}
+                <div class="alert alert-warning text-center rounded-4 shadow-sm" role="alert">
+                    <i class="bi bi-exclamation-circle-fill fs-4 d-block mb-2"></i>
+                    No order found with that ID. Please check your order ID and try again.
+                </div>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

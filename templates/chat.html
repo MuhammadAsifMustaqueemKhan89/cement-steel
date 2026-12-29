@@ -1,0 +1,315 @@
+{% extends "base.html" %}
+
+{% block title %}AI Sales Assistant - PakBuild Cement & Steel{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row g-4 justify-content-center">
+        <!-- Sidebar with Catalog Quick Reference & Info -->
+        <div class="col-lg-4 order-lg-2">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-warning text-dark p-2 rounded-circle me-3">
+                        <i class="bi bi-robot fs-4"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-0">AI Sales Advisor</h5>
+                        <small class="text-success fw-semibold"><i class="bi bi-dot"></i> RAG + FAISS Vector Store Active</small>
+                    </div>
+                </div>
+                <p class="text-muted small">
+                    Grounded in our local knowledge base (`products.csv`, `faq.txt`, `delivery_policy.txt`, `business_info.txt`) using Sentence Transformers &amp; FAISS!
+                </p>
+
+                <!-- Phase 4 Fine-Tuned LoRA Model Card -->
+                <div class="p-3 bg-light rounded-3 border mb-3">
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" role="switch" id="use-fine-tuned-toggle">
+                        <label class="form-check-label fw-bold small text-dark" for="use-fine-tuned-toggle">
+                            Use Fine-Tuned LoRA Model
+                        </label>
+                    </div>
+                    <div id="lora-metrics-summary" class="text-muted" style="font-size: 0.74rem;">
+                        Checking LoRA adapter status...
+                    </div>
+                </div>
+
+                <h6 class="fw-bold small text-uppercase text-secondary mt-3 mb-2">Live Price Quick Reference</h6>
+                <ul class="list-group list-group-flush small mb-3">
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span><strong>Falcon Cement</strong> (50kg)</span>
+                        <span class="badge bg-warning text-dark">PKR 2,500</span>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span><strong>Lucky Cement</strong> (50kg)</span>
+                        <span class="badge bg-warning text-dark">PKR 2,300</span>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span><strong>Amreli Steel</strong> (60-Grade/kg)</span>
+                        <span class="badge bg-info text-dark">PKR 285</span>
+                    </li>
+                    <li class="list-group-item px-0 d-flex justify-content-between">
+                        <span><strong>Naveena Steel</strong> (60-Grade/kg)</span>
+                        <span class="badge bg-info text-dark">PKR 280</span>
+                    </li>
+                </ul>
+
+                <h6 class="fw-bold small text-uppercase text-secondary mb-2">Try Asking or Ordering:</h6>
+                <div class="d-flex flex-column gap-2">
+                    <button class="btn btn-warning btn-sm text-start fw-semibold" onclick="sendPrompt('I want to order 50 bags of Falcon Cement')">
+                        <i class="bi bi-cart-check me-1"></i> Order 50 bags of Falcon Cement
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm text-start" onclick="sendPrompt('What are your current cement prices and differences?')">
+                        <i class="bi bi-chat-text me-1 text-warning"></i> What are your current cement prices?
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm text-start" onclick="sendPrompt('How much will 100 bags of Falcon Cement cost?')">
+                        <i class="bi bi-calculator me-1 text-warning"></i> Cost of 100 bags of Falcon Cement?
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm text-start" onclick="sendPrompt('Tell me about Amreli Steel vs Naveena Steel 60-grade')">
+                        <i class="bi bi-layers me-1 text-warning"></i> Amreli vs Naveena Steel details?
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm text-start" onclick="sendPrompt('How can I place an order and what are delivery terms?')">
+                        <i class="bi bi-truck me-1 text-warning"></i> How do I order and pay?
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm text-start" onclick="sendPrompt('Where are your regional warehouses located and what are your business hours?')">
+                        <i class="bi bi-building me-1 text-warning"></i> Regional warehouses &amp; hours?
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm text-start" onclick="sendPrompt('What happens if a cement bag is torn or damaged during delivery?')">
+                        <i class="bi bi-shield-check me-1 text-warning"></i> Torn bag / damage policy?
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm text-start" onclick="sendPrompt('How should Falcon Cement bags be stored on site?')">
+                        <i class="bi bi-box-seam me-1 text-warning"></i> Falcon Cement storage rules?
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Box -->
+        <div class="col-lg-8 order-lg-1">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white d-flex flex-column" style="height: 650px;">
+                <!-- Chat Header -->
+                <div class="card-header bg-dark text-white p-3 d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-warning text-dark rounded-circle p-2 me-2 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+                            <i class="bi bi-chat-square-dots-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-0 text-white">PakBuild Sales Assistant</h6>
+                            <small class="text-secondary" id="page-llm-model-badge">RAG (FAISS + Sentence Transformers)</small>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-warning btn-sm" onclick="resetOrderDraft()" title="Reset active order draft">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Order Draft
+                        </button>
+                        <button class="btn btn-outline-light btn-sm" onclick="clearPageChat()" title="Clear conversation">
+                            <i class="bi bi-trash3 me-1"></i> Clear Chat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Messages Window -->
+                <div class="card-body p-4 overflow-y-auto flex-grow-1" id="chat-messages-container" style="background-color: #f8fafc;">
+                    <!-- Welcome message -->
+                    <div class="d-flex mb-3">
+                        <div class="bg-warning text-dark rounded-circle p-2 me-2 align-self-start" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <div class="p-3 rounded-4 shadow-sm bg-white border" style="max-width: 80%;">
+                            <p class="mb-1 fw-bold text-dark small">PakBuild AI Assistant</p>
+                            <p class="mb-0 text-secondary small">
+                                Welcome to <strong>PakBuild Supply</strong>! I'm your dedicated sales assistant. Ask me anything about our Falcon & Lucky Cement bags, Amreli & Naveena 60-Grade steel rebars, or order details.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing indicator -->
+                <div id="page-typing-indicator" class="px-4 py-2 text-muted small d-none bg-light border-top">
+                    <span class="spinner-grow spinner-grow-sm text-warning me-1"></span> AI Assistant is typing...
+                </div>
+
+                <!-- Chat Input Footer -->
+                <div class="card-footer bg-white p-3 border-top">
+                    <form id="page-chat-form" onsubmit="handlePageSubmit(event)">
+                        <div class="input-group">
+                            <input type="text" id="page-chat-input" class="form-control" placeholder="Ask about cement, steel, rates, or ordering..." autocomplete="off" required>
+                            <button type="submit" class="btn btn-warning px-4 fw-bold">
+                                <i class="bi bi-send-fill me-1"></i> Send
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function handlePageSubmit(e) {
+    if (e) e.preventDefault();
+    const input = document.getElementById('page-chat-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+
+    appendPageMessage('user', msg);
+    input.value = '';
+
+    const typing = document.getElementById('page-typing-indicator');
+    typing.classList.remove('d-none');
+
+    try {
+        const useFineTuned = document.getElementById('use-fine-tuned-toggle')?.checked || false;
+        const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({message: msg, use_fine_tuned: useFineTuned})
+        });
+        const data = await res.json();
+        typing.classList.add('d-none');
+
+        if (data.status === 'success') {
+            appendPageMessage('assistant', data.response, data.retrieved_sources || [], data.tools_used || [], data.submitted_order || null);
+            if (data.model) {
+                document.getElementById('page-llm-model-badge').innerText = data.model;
+            }
+        } else {
+            appendPageMessage('assistant', 'Sorry, I encountered an issue: ' + (data.message || 'Please try again.'));
+        }
+    } catch (err) {
+        typing.classList.add('d-none');
+        appendPageMessage('assistant', 'Network error. Please try again.');
+    }
+}
+
+function sendPrompt(text) {
+    document.getElementById('page-chat-input').value = text;
+    handlePageSubmit(null);
+}
+
+function appendPageMessage(role, text, sources = [], toolsUsed = [], submittedOrder = null) {
+    const container = document.getElementById('chat-messages-container');
+    const wrapper = document.createElement('div');
+    wrapper.className = `d-flex mb-3 ${role === 'user' ? 'justify-content-end' : ''}`;
+
+    let formatted = text.replace(/\n/g, '<br>');
+    // Format bold **text**
+    formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+    let toolsHtml = '';
+    if (role === 'assistant' && toolsUsed && toolsUsed.length > 0) {
+        const toolBadges = toolsUsed.map(t =>
+            `<span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 me-1 mb-1"><i class="bi bi-tools me-1"></i>${t}</span>`
+        ).join('');
+        toolsHtml = `
+            <div class="mt-2 pt-2 border-top">
+                <div class="text-muted" style="font-size: 0.72rem;">
+                    <i class="bi bi-cpu text-primary me-1"></i> <strong>Agent Tools Executed:</strong><br>
+                    <div class="mt-1">${toolBadges}</div>
+                </div>
+            </div>
+        `;
+    }
+
+    let orderHtml = '';
+    if (role === 'assistant' && submittedOrder && submittedOrder.order_id) {
+        orderHtml = `
+            <div class="mt-2 pt-2 border-top d-flex gap-2">
+                <a href="/order/success/${submittedOrder.order_id}" class="btn btn-sm btn-success fw-semibold">
+                    <i class="bi bi-receipt me-1"></i> View Receipt (${submittedOrder.order_ref})
+                </a>
+                <a href="/order/track" class="btn btn-sm btn-outline-dark">
+                    <i class="bi bi-truck me-1"></i> Track Order
+                </a>
+            </div>
+        `;
+    }
+
+    let sourcesHtml = '';
+    if (role === 'assistant' && sources && sources.length > 0) {
+        const badges = sources.map(s =>
+            `<span class="badge bg-light text-dark border me-1 mb-1" title="${(s.snippet || '').replace(/"/g, '&quot;')}"><i class="bi bi-file-earmark-text text-warning me-1"></i>${s.source} (${Math.round(s.score * 100)}%)</span>`
+        ).join('');
+        sourcesHtml = `
+            <div class="mt-2 pt-2 border-top">
+                <div class="text-muted" style="font-size: 0.72rem;">
+                    <i class="bi bi-database-check text-success me-1"></i> <strong>Retrieved Knowledge Base Context:</strong><br>
+                    <div class="mt-1">${badges}</div>
+                </div>
+            </div>
+        `;
+    }
+
+    if (role === 'user') {
+        wrapper.innerHTML = `
+            <div class="p-3 rounded-4 shadow-sm text-white" style="background-color: #1e293b; max-width: 80%;">
+                <p class="mb-0 small">${formatted}</p>
+            </div>
+        `;
+    } else {
+        wrapper.innerHTML = `
+            <div class="bg-warning text-dark rounded-circle p-2 me-2 align-self-start" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-robot"></i>
+            </div>
+            <div class="p-3 rounded-4 shadow-sm bg-white border" style="max-width: 80%;">
+                <p class="mb-1 fw-bold text-dark small">PakBuild AI Assistant</p>
+                <div class="mb-0 text-secondary small">${formatted}</div>
+                ${toolsHtml}
+                ${orderHtml}
+                ${sourcesHtml}
+            </div>
+        `;
+    }
+    container.appendChild(wrapper);
+    container.scrollTop = container.scrollHeight;
+}
+
+async function resetOrderDraft() {
+    await fetch('/api/agent/reset', {method: 'POST'});
+    appendPageMessage('assistant', 'Your active order draft has been reset. You can start a new order or ask any product/delivery question!');
+}
+
+async function clearPageChat() {
+    await fetch('/api/chat/clear', {method: 'POST'});
+    const container = document.getElementById('chat-messages-container');
+    container.innerHTML = `
+        <div class="d-flex mb-3">
+            <div class="bg-warning text-dark rounded-circle p-2 me-2 align-self-start" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-robot"></i>
+            </div>
+            <div class="p-3 rounded-4 shadow-sm bg-white border" style="max-width: 80%;">
+                <p class="mb-1 fw-bold text-dark small">PakBuild AI Assistant</p>
+                <p class="mb-0 text-secondary small">
+                    Chat history cleared. How can I assist you today?
+                </p>
+            </div>
+        </div>
+    `;
+}
+
+document.addEventListener('DOMContentLoaded', async function () {
+    try {
+        const res = await fetch('/api/fine-tune/status');
+        const data = await res.json();
+        const box = document.getElementById('lora-metrics-summary');
+        const toggle = document.getElementById('use-fine-tuned-toggle');
+        if (data.status === 'success' && data.adapter_available && data.metrics) {
+            const m = data.metrics;
+            box.innerHTML = `
+                <span class="badge bg-success mb-1"><i class="bi bi-check-circle me-1"></i>LoRA Adapter Ready</span><br>
+                Base: <strong>${m.base_model}</strong><br>
+                Trainable: <strong>${m.trainable_pct}%</strong> (${m.dataset_total} JSONL examples)<br>
+                Loss: <strong>${m.final_train_loss}</strong> | Behavior: <strong>${m.avg_base_behavior_score} &rarr; ${m.avg_tuned_behavior_score}</strong>
+            `;
+        } else {
+            toggle.disabled = true;
+            box.innerHTML = `<span class="badge bg-secondary">Adapter not built</span> Run <code>python training/fine_tuning.py</code>`;
+        }
+    } catch (e) {
+        // Ignore silently
+    }
+});
+</script>
+{% endblock %}

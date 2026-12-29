@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}CCP Project Demo & Integration Hub - PakBuild{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Hero Header -->
+    <div class="card border-0 shadow-sm rounded-4 bg-dark text-white p-4 p-md-5 mb-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <span class="badge bg-warning text-dark text-uppercase fw-bold mb-2">Phase 7 &bull; Integrated CCP Platform</span>
+                <h2 class="fw-extrabold mb-2">System Integration &amp; Demonstration Hub</h2>
+                <p class="text-light opacity-75 mb-0">
+                    End-to-end verification of the Storefront, SQLite Database, Pre-trained LLM, FAISS RAG Pipeline,
+                    LoRA Fine-Tuned Sales Model, Tool-Calling Order Agent, and Delivery Department Dashboard.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                    <a href="{{ url_for('chatbot.chat_page') }}" class="btn btn-warning fw-bold">
+                        <i class="bi bi-robot me-1"></i> Open AI Assistant
+                    </a>
+                    <a href="{{ url_for('delivery.dashboard') }}" class="btn btn-outline-light fw-semibold">
+                        <i class="bi bi-truck me-1"></i> Delivery Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Module Health Grid -->
+    <div class="row g-4 mb-5">
+        <!-- 1. Storefront & SQLite -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i>Active</span>
+                    <small class="text-muted">Phases 1 &amp; 6</small>
+                </div>
+                <h5 class="fw-bold"><i class="bi bi-shop text-warning me-2"></i>E-Commerce &amp; SQLite</h5>
+                <p class="text-muted small mb-3">Fixed demo catalog, cart, COD checkout, and persistent SQLite tables.</p>
+                <ul class="list-unstyled small mb-0">
+                    <li><strong>Seeded Products:</strong> {{ modules.storefront.products_count }} items</li>
+                    <li><strong>Total Orders Logged:</strong> {{ modules.database.orders_total }}</li>
+                    <li><strong>AI Agent Orders:</strong> {{ modules.database.ai_agent_orders }}</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 2. RAG Pipeline -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    {% if modules.rag.indexed %}
+                        <span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i>Indexed</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% endif %}
+                    <small class="text-muted">Phase 3</small>
+                </div>
+                <h5 class="fw-bold"><i class="bi bi-database-check text-warning me-2"></i>RAG (Sentence Transformers + FAISS)</h5>
+                <p class="text-muted small mb-3">Grounds answers in `products.csv`, `faq.txt`, `delivery_policy.txt`, and `business_info.txt`.</p>
+                <ul class="list-unstyled small mb-0">
+                    <li><strong>Embedding Model:</strong> {{ modules.rag.embedding_model }}</li>
+                    <li><strong>Vector Chunks:</strong> {{ modules.rag.total_chunks }} chunks</li>
+                    <li><strong>Files Indexed:</strong> {{ modules.rag.sources|length }} documents</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 3. LoRA Fine-Tuned Model -->
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    {% if modules.fine_tuned_model.adapter_available %}
+                        <span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i>Adapter Ready</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Not Trained</span>
+                    {% endif %}
+                    <small class="text-muted">Phase 4</small>
+                </div>
+                <h5 class="fw-bold"><i class="bi bi-sliders text-warning me-2"></i>LoRA Fine-Tuned Model</h5>
+                <p class="text-muted small mb-3">Domain-adapted sales tone, construction terminology, and follow-up style.</p>
+                <ul class="list-unstyled small mb-0">
+                    <li><strong>Base:</strong> {{ modules.fine_tuned_model.base_model }}</li>
+                    <li><strong>Train/Eval Loss:</strong> {{ modules.fine_tuned_model.final_train_loss }} / {{ modules.fine_tuned_model.final_eval_loss }}</li>
+                    <li><strong>Behavior Score:</strong> {{ modules.fine_tuned_model.avg_base_behavior_score }} &rarr; {{ modules.fine_tuned_model.avg_tuned_behavior_score }}</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 4. Agentic AI -->
+        <div class="col-md-6 col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i>Active</span>
+                    <small class="text-muted">Phase 5</small>
+                </div>
+                <h5 class="fw-bold"><i class="bi bi-cpu text-warning me-2"></i>Agentic AI Order Processor</h5>
+                <p class="text-muted small mb-2">Single tool-calling agent enforcing deterministic calculations and explicit confirmation.</p>
+                <div class="d-flex flex-wrap gap-1 mb-2">
+                    {% for tool in modules.agent.tools %}
+                        <span class="badge bg-primary bg-opacity-10 text-primary border">{{ tool }}</span>
+                    {% endfor %}
+                </div>
+                <small class="text-muted"><i class="bi bi-shield-lock text-success me-1"></i>{{ modules.agent.confirmation_gate }}</small>
+            </div>
+        </div>
+
+        <!-- 5. Delivery Dashboard -->
+        <div class="col-md-6 col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i>Active</span>
+                    <small class="text-muted">Phase 6</small>
+                </div>
+                <h5 class="fw-bold"><i class="bi bi-truck text-warning me-2"></i>Delivery Department Portal</h5>
+                <p class="text-muted small mb-2">Staff-authenticated dispatch portal (credentials from <code>.env</code>) synced with Track Order.</p>
+                <div class="d-flex flex-wrap gap-2 small">
+                    <span class="badge bg-primary">Confirmed: {{ modules.database.status_counts['Confirmed'] }}</span>
+                    <span class="badge bg-warning text-dark">Pending Delivery: {{ modules.database.status_counts['Pending Delivery'] }}</span>
+                    <span class="badge bg-info text-dark">Dispatched: {{ modules.database.status_counts['Dispatched'] }}</span>
+                    <span class="badge bg-success">Delivered: {{ modules.database.status_counts['Delivered'] }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step-by-Step CCP Presentation Walkthrough -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+        <h4 class="fw-bold mb-3"><i class="bi bi-list-check text-warning me-2"></i>CCP Live Demonstration Script</h4>
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light small">
+                    <tr>
+                        <th>Step</th>
+                        <th>CCP Requirement</th>
+                        <th>What to Demonstrate</th>
+                        <th class="text-end">Quick Link</th>
+                    </tr>
+                </thead>
+                <tbody class="small">
+                    <tr>
+                        <td class="fw-bold">1</td>
+                        <td>Manual E-Commerce Store</td>
+                        <td>Browse 4 fixed-price products, adjust cart quantities, place a COD order.</td>
+                        <td class="text-end"><a href="{{ url_for('website.products') }}" class="btn btn-sm btn-outline-dark">Products</a></td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">2</td>
+                        <td>Pre-trained LLM &amp; RAG</td>
+                        <td>Ask about Falcon vs Lucky, RCC columns/beams, or torn-bag delivery policy; show retrieved FAISS source badges.</td>
+                        <td class="text-end"><a href="{{ url_for('chatbot.chat_page') }}" class="btn btn-sm btn-outline-dark">AI Chat</a></td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">3</td>
+                        <td>LoRA Fine-Tuned Model</td>
+                        <td>Toggle <strong>Use Fine-Tuned LoRA Model</strong> ON in sidebar; show loss &amp; behavioral metrics.</td>
+                        <td class="text-end"><a href="{{ url_for('chatbot.chat_page') }}" class="btn btn-sm btn-outline-dark">LoRA Chat</a></td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">4</td>
+                        <td>Agentic AI &amp; Confirmation Gate</td>
+                        <td>Say <em>"I want to order 50 bags of Falcon Cement"</em>, give missing details, verify summary waits for <strong>Confirm</strong>.</td>
+                        <td class="text-end"><a href="{{ url_for('chatbot.chat_page') }}" class="btn btn-sm btn-warning fw-semibold">Test Agent</a></td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">5</td>
+                        <td>Delivery Dashboard &amp; Tracking</td>
+                        <td>Sign in with your configured staff credentials (<code>.env</code>), verify confirmed order appears, update status to <code>Dispatched</code> / <code>Delivered</code>, and verify on Track Order.</td>
+                        <td class="text-end">
+                            <a href="{{ url_for('delivery.dashboard') }}" class="btn btn-sm btn-dark">Dashboard</a>
+                            <a href="{{ url_for('website.order_track') }}" class="btn btn-sm btn-outline-secondary">Track</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

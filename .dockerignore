@@ -1,0 +1,32 @@
+# Version control & IDE metadata
+.git
+.gitignore
+.vscode/
+.idea/
+
+# Python virtual environments & caches
+venv/
+.venv/
+env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment files with real secrets (never bake into image)
+.env
+.env.local
+.env.*.local
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+
+# Project documentation & Word files not needed at runtime
+*.docx

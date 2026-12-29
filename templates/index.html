@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block title %}PakBuild - High-Grade Cement & Certified 60-Grade Steel{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section mb-5">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="hero-badge mb-3">
+                    <i class="bi bi-shield-fill-check me-1"></i> 100% Genuine Construction Supplies
+                </span>
+                <h1 class="display-4 fw-extrabold mb-3 text-white">
+                    Premium Quality <span class="text-warning">Cement</span> & <span class="text-info">60-Grade Steel</span>
+                </h1>
+                <p class="lead text-light mb-4" style="max-width: 600px;">
+                    Order top-tier Falcon & Lucky Cement and certified Amreli & Naveena 60-Grade Rebars at verified market rates with hassle-free doorstep site delivery.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('website.products') }}" class="btn btn-warning btn-lg px-4 shadow-sm">
+                        <i class="bi bi-cart-plus me-2"></i> Browse & Order Now
+                    </a>
+                    <a href="{{ url_for('website.order_track') }}" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-truck me-2"></i> Track Your Order
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card bg-dark bg-opacity-75 border-secondary text-white p-4 shadow-lg rounded-4">
+                    <h5 class="fw-bold text-warning mb-3">
+                        <i class="bi bi-lightning-charge-fill me-2"></i> Today's Fixed Rate Sheet
+                    </h5>
+                    <div class="list-group list-group-flush bg-transparent">
+                        <div class="list-group-item bg-transparent text-white border-secondary px-0 d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong class="d-block">Falcon Cement</strong>
+                                <span class="text-secondary small">50 kg bag</span>
+                            </div>
+                            <span class="badge bg-warning text-dark fs-6">PKR 2,500</span>
+                        </div>
+                        <div class="list-group-item bg-transparent text-white border-secondary px-0 d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong class="d-block">Lucky Cement</strong>
+                                <span class="text-secondary small">50 kg bag</span>
+                            </div>
+                            <span class="badge bg-warning text-dark fs-6">PKR 2,300</span>
+                        </div>
+                        <div class="list-group-item bg-transparent text-white border-secondary px-0 d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong class="d-block">Amreli Steel</strong>
+                                <span class="text-secondary small">60-Grade (per kg)</span>
+                            </div>
+                            <span class="badge bg-info text-dark fs-6">PKR 285</span>
+                        </div>
+                        <div class="list-group-item bg-transparent text-white border-secondary px-0 d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong class="d-block">Naveena Steel</strong>
+                                <span class="text-secondary small">60-Grade (per kg)</span>
+                            </div>
+                            <span class="badge bg-info text-dark fs-6">PKR 280</span>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-secondary small text-center">
+                        <i class="bi bi-check2-all text-success me-1"></i> Cash on Delivery &bull; Instant Processing
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Features -->
+<div class="container mb-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-box h-100 shadow-sm">
+                <div class="feature-icon bg-warning bg-opacity-10 text-warning">
+                    <i class="bi bi-patch-check-fill"></i>
+                </div>
+                <h5 class="fw-bold">Standard 60-Grade & OPC</h5>
+                <p class="text-muted small mb-0">High-yield ASTM A615 60-grade rebars and tested Portland cement directly sourced from verified factory batches.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-box h-100 shadow-sm">
+                <div class="feature-icon bg-primary bg-opacity-10 text-primary">
+                    <i class="bi bi-truck"></i>
+                </div>
+                <h5 class="fw-bold">Site-Direct Logistics</h5>
+                <p class="text-muted small mb-0">Direct site-level delivery handling bulk bags and steel bundles directly with safe unloading arrangements.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-box h-100 shadow-sm">
+                <div class="feature-icon bg-success bg-opacity-10 text-success">
+                    <i class="bi bi-cash-coin"></i>
+                </div>
+                <h5 class="fw-bold">Cash on Delivery (COD)</h5>
+                <p class="text-muted small mb-0">Simple, trusted checkout with zero upfront card risk. Confirm order online, pay upon site inspection and delivery.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Product Catalog Grid -->
+<div class="container mb-5">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+            <span class="badge bg-secondary text-uppercase fw-semibold mb-1">Our Product Catalog</span>
+            <h2 class="fw-bold mb-0">Available Cement & Steel</h2>
+        </div>
+        <a href="{{ url_for('website.products') }}" class="btn btn-outline-dark fw-semibold">
+            View All Details <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+
+    <div class="row g-4">
+        {% for product in products %}
+        <div class="col-lg-3 col-md-6">
+            <div class="card product-card h-100">
+                <div class="card-img-wrapper">
+                    {% if product.category == 'Cement' %}
+                        <span class="badge bg-warning text-dark product-badge-category">
+                            <i class="bi bi-box-seam me-1"></i> Cement
+                        </span>
+                        <div class="product-icon-display text-warning">
+                            <i class="bi bi-stack"></i>
+                        </div>
+                    {% else %}
+                        <span class="badge bg-info text-dark product-badge-category">
+                            <i class="bi bi-layers-fill me-1"></i> Steel
+                        </span>
+                        <div class="product-icon-display text-primary">
+                            <i class="bi bi-grid-3x3"></i>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-2">
+                        <small class="text-muted d-block">{{ product.grade_or_spec }}</small>
+                        <h5 class="card-title fw-bold text-dark mb-1">
+                            <a href="{{ url_for('website.product_detail', product_id=product.id) }}" class="text-decoration-none text-dark">
+                                {{ product.name }}
+                            </a>
+                        </h5>
+                    </div>
+                    
+                    <p class="card-text text-muted small flex-grow-1" style="min-height: 48px;">
+                        {{ product.description[:110] }}...
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-baseline my-3 pt-2 border-top">
+                        <span class="price-tag">PKR {{ "{:,.0f}".format(product.price) }}</span>
+                        <span class="price-unit">per {{ product.unit }}</span>
+                    </div>
+
+                    <form action="{{ url_for('website.add_to_cart') }}" method="POST" class="mt-auto">
+                        <input type="hidden" name="product_id" value="{{ product.id }}">
+                        <input type="hidden" name="next_url" value="{{ request.path }}">
+                        <div class="input-group mb-2">
+                            <span class="input-group-text bg-light text-muted small">Qty ({{ product.unit }})</span>
+                            <input type="number" name="quantity" class="form-control text-center" value="1" min="1" step="any" required>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning fw-semibold">
+                                <i class="bi bi-cart-plus me-1"></i> Add to Cart
+                            </button>
+                            <a href="{{ url_for('website.product_detail', product_id=product.id) }}" class="btn btn-outline-secondary btn-sm">
+                                View Details
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Simple Process Strip -->
+<div class="bg-light py-5 border-top border-bottom mb-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold">How Easy Ordering Works</h3>
+            <p class="text-muted">Place manual cement and steel orders in 3 quick steps</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="p-3">
+                    <div class="display-6 fw-bold text-warning mb-2">01</div>
+                    <h5 class="fw-bold">Select Products</h5>
+                    <p class="text-muted small">Choose your required bags of cement or kilograms of 60-Grade steel rebars.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3">
+                    <div class="display-6 fw-bold text-warning mb-2">02</div>
+                    <h5 class="fw-bold">Enter Delivery Details</h5>
+                    <p class="text-muted small">Provide your contact name, phone number, and site delivery address at checkout.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3">
+                    <div class="display-6 fw-bold text-warning mb-2">03</div>
+                    <h5 class="fw-bold">Confirmed Order & COD</h5>
+                    <p class="text-muted small">Your order is logged directly into the database for delivery dispatch and verification.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

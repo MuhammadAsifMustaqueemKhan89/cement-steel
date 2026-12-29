@@ -1,0 +1,42 @@
+PakBuild Supply — Frequently Asked Questions (FAQs)
+
+Q1: What products and fixed prices does PakBuild Supply offer?
+A: We currently stock four flagship construction products at fixed demo rates:
+- Falcon Cement (50 kg bag): PKR 2,500 per bag
+- Lucky Cement (50 kg bag): PKR 2,300 per bag
+- Amreli Steel (60-grade, per kg): PKR 285 per kg
+- Naveena Steel (60-grade, per kg): PKR 280 per kg
+
+Q2: What is the difference between Falcon Cement and Lucky Cement?
+A: Falcon Cement (PKR 2,500/bag) is premium Ordinary Portland Cement (OPC 53-Grade equivalent) favored for rapid early strength in structural columns, beams, and high-rise RCC slabs. Lucky Cement (PKR 2,300/bag) is Pakistan's largest selling Portland cement, prized for high durability, environmental/sulfate resistance, smooth plastering, and cost-effective residential construction.
+
+Q3: Which 60-grade steel should I choose: Amreli Steel or Naveena Steel?
+A: Both Amreli Steel (PKR 285/kg) and Naveena Steel (PKR 280/kg) meet strict ASTM A615 Grade 60 standards (60,000 psi yield strength). Amreli Steel is widely specified by structural consultants for heavy commercial and seismic-zone buildings. Naveena Steel uses advanced TMT (Thermo-Mechanically Treated) technology providing superior ductility, weldability, and corrosion resistance at PKR 5/kg savings.
+
+Q4: Why should I use 60-Grade steel instead of 40-Grade steel?
+A: Grade 60 steel offers a minimum yield strength of 60,000 psi (414 MPa) compared to 40,000 psi for Grade 40. Using Grade 60 increases earthquake safety and reduces required steel tonnage by roughly 25–30% for equivalent load capacity.
+
+Q5: How do I calculate how much cement and steel I need for a roof slab?
+A: For a standard 5 to 6 inch RCC roof slab using a 1:2:4 concrete mix:
+- Per 100 sq. ft.: approximately 7 to 8 bags of cement (50 kg) and 90 to 110 kg of 60-grade steel.
+- For a 1,000 sq. ft. slab: approximately 75 to 80 bags of cement and ~1,000 kg (1 metric ton) of 60-grade steel.
+Always consult your structural engineer for exact bar schedules (#3, #4, #6 bars).
+
+Q6: What are standard concrete mix ratios and curing times?
+A: Standard mix ratios (Cement : Sand : Aggregate):
+- M15 (1:2:4): Standard residential slabs, foundations, and pathways.
+- M20 (1:1.5:3): Heavy columns, beams, and water-retaining structures.
+- Plastering (1:4 or 1:5): Brick masonry plaster.
+Initial setting time of OPC is 45–60 minutes, final setting time is ~10 hours, and moist water curing must be done continuously for 7 to 14 days for maximum strength.
+
+Q7: How do I place an order on the website?
+A: Browse the Products Catalog, enter the required number of bags or kilograms, and click "Add to Cart". Review your items in the Cart, click "Proceed to Checkout", enter your Name, Phone Number, and Site Delivery Address, and click "Place & Confirm Order". You will get an order reference like #ORD-0001.
+
+Q8: Do I need to pay online with a credit card?
+A: No. PakBuild Supply operates on Cash on Delivery (COD) and bank transfer upon site arrival so you can inspect the materials before paying.
+
+Q9: How can I track my order after placing it?
+A: Visit the "Track Order" page in the top navigation bar and enter your numeric Order ID (e.g., 1 for #ORD-0001) to view real-time status (Confirmed, Pending Delivery, Dispatched, or Delivered).
+
+Q10: How many kilograms are in 1 metric ton of steel?
+A: 1 metric ton equals 1,000 kilograms (kg). At PKR 285/kg, 1 ton of Amreli Steel costs PKR 285,000. At PKR 280/kg, 1 ton of Naveena Steel costs PKR 280,000.

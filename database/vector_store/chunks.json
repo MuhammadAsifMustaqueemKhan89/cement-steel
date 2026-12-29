@@ -1,0 +1,152 @@
+[
+  {
+    "chunk_id": "business_info.txt::sec_1",
+    "source": "business_info.txt",
+    "title": "PakBuild Supply — Business Information & Company Profile",
+    "text": "PakBuild Supply — Business Information & Company Profile\n\nCompany Name: PakBuild Supply (PakBuild Cement & Steel Trading)\nEstablished: 2020\nHeadquarters: Plot 14-B, Sector 24, Korangi Industrial Area, Karachi, Pakistan\nRegional Warehouses:\n- Karachi Depot: Korangi Industrial Area & SITE Industrial Zone\n- Lahore Depot: Sundar Industrial Estate & Shahdara Yard\n- Islamabad/Rawalpindi Depot: I-9 Industrial Area & Rawat Yard"
+  },
+  {
+    "chunk_id": "business_info.txt::sec_2",
+    "source": "business_info.txt",
+    "title": "Contact Details:",
+    "text": "Contact Details:\n- Customer Helpline: +92 (21) 111-236-368\n- WhatsApp & Dispatch Desk: +92 300-2363680\n- Support Email: support@pakbuild.pk\n- Business Hours: Monday to Saturday, 8:00 AM to 8:00 PM PKT (Closed on Sundays and Public Holidays)"
+  },
+  {
+    "chunk_id": "business_info.txt::sec_3",
+    "source": "business_info.txt",
+    "title": "Quality Assurance & Certifications:",
+    "text": "Quality Assurance & Certifications:\n1. Direct Mill Sourcing: All cement bags come directly from authorized Falcon (Attock Cement) and Lucky Cement factory depots with printed batch dates ensuring fresh stock (manufactured within the last 14 days).\n2. Certified Steel Batches: Amreli Steel and Naveena Steel 60-grade rebars are supplied with mill test certificates (MTC) upon bulk request, confirming compliance with ASTM A615 Grade 60 (minimum yield strength 60,000 psi / 414 MPa) and PSQCA standards."
+  },
+  {
+    "chunk_id": "business_info.txt::sec_4",
+    "source": "business_info.txt",
+    "title": "Quality Assurance & Certifications:",
+    "text": "615 Grade 60 (minimum yield strength 60,000 psi / 414 MPa) and PSQCA standards.\n3. Exact Digital Weighbridge Verification: Every steel consignment is weighed on calibrated digital weighbridges before dispatch. Customers receive a printed weight slip with the driver.\n4. No Adulteration Guarantee: We strictly sell genuine, factory-sealed bags and prime Grade-60 billet steel (zero cold-twisted or re-rolled scrap steel)."
+  },
+  {
+    "chunk_id": "business_info.txt::sec_5",
+    "source": "business_info.txt",
+    "title": "Payment Terms:",
+    "text": "Payment Terms:\n- Primary Payment Method: Cash on Delivery (COD) upon physical inspection at your construction site.\n- Instant Bank Transfer / IBFT / Raast: Accepted at the time of unloading once the site supervisor verifies the bag count or steel weighbridge slip.\n- No advance credit card payment is required for standard demo orders.\n- GST / NTN Tax Invoices: Official invoices are provided with every confirmed order (#ORD-xxxx) for contractor and corporate accounting."
+  },
+  {
+    "chunk_id": "delivery_policy.txt::sec_1",
+    "source": "delivery_policy.txt",
+    "title": "PakBuild Supply — Delivery & Logistics Policy",
+    "text": "PakBuild Supply — Delivery & Logistics Policy\n\n1. Service Coverage Areas:\nWe provide direct site-level delivery across major cities and surrounding construction zones in Pakistan, including Karachi, Lahore, Islamabad, Rawalpindi, Hyderabad, Multan, and Faisalabad."
+  },
+  {
+    "chunk_id": "delivery_policy.txt::sec_2",
+    "source": "delivery_policy.txt",
+    "title": "2. Delivery Turnaround Time:",
+    "text": "2. Delivery Turnaround Time:\n- Standard Delivery: 24 to 48 hours after order confirmation.\n- Express Same-Day Dispatch: Available for orders confirmed before 11:00 AM PKT within Karachi, Lahore, and Islamabad city limits (subject to vehicle availability).\n- Orders placed after 5:00 PM PKT or on Sundays are scheduled for dispatch on the next working morning."
+  },
+  {
+    "chunk_id": "delivery_policy.txt::sec_3",
+    "source": "delivery_policy.txt",
+    "title": "3. Delivery Charges & Minimum Quantities:",
+    "text": "3. Delivery Charges & Minimum Quantities:\n- Standard Site Delivery: Currently FREE promotional site delivery on all orders placed through PakBuild Supply during the demonstration period.\n- Minimum Order: Customers can order any quantity starting from 1 bag (50 kg) of cement or 1 kg of steel through the website, though bulk flatbed trucks are typically dispatched for orders over 50 bags or 1,000 kg (1 metric ton).\n- Small orders under 20 bags or 500 kg are delivered via Suzuki pickup / Shahzor mini-truck for rapid narrow-street access."
+  },
+  {
+    "chunk_id": "delivery_policy.txt::sec_4",
+    "source": "delivery_policy.txt",
+    "title": "4. Site Unloading & Inspection Policy:",
+    "text": "4. Site Unloading & Inspection Policy:\n- Driver Coordination: Our delivery department calls the customer's registered phone number 1–2 hours prior to dispatch and again 30 minutes before arrival.\n- Access Requirements: The customer must ensure clear road access for the delivery vehicle (mini-truck or 10-wheeler flatbed depending on tonnage) and provide site labor or designate an unloading point within 15 feet of the parked vehicle."
+  },
+  {
+    "chunk_id": "delivery_policy.txt::sec_5",
+    "source": "delivery_policy.txt",
+    "title": "4. Site Unloading & Inspection Policy:",
+    "text": "ite labor or designate an unloading point within 15 feet of the parked vehicle.\n- On-Site Verification: Customers are encouraged to inspect cement bag seals, manufacturing dates, and steel weighbridge slips before handing over Cash on Delivery (COD) payment."
+  },
+  {
+    "chunk_id": "delivery_policy.txt::sec_6",
+    "source": "delivery_policy.txt",
+    "title": "5. Cancellation, Returns & Shortages:",
+    "text": "5. Cancellation, Returns & Shortages:\n- Order Cancellation: Orders can be cancelled free of charge before the status changes to \"Dispatched\". Once dispatched, a return haulage fee may apply.\n- Damaged or Torn Bags: Any cement bag found torn or water-damaged at the time of unloading is replaced immediately at zero cost.\n- Weight Tolerance for Steel: Steel weight is measured via calibrated digital weighbridge with standard ±0.5% industrial tolerance."
+  },
+  {
+    "chunk_id": "faq.txt::q_1_0",
+    "source": "faq.txt",
+    "title": "Q1: What products and fixed prices does PakBuild Supply offer?",
+    "text": "Q1: What products and fixed prices does PakBuild Supply offer?\nA: We currently stock four flagship construction products at fixed demo rates:\n- Falcon Cement (50 kg bag): PKR 2,500 per bag\n- Lucky Cement (50 kg bag): PKR 2,300 per bag\n- Amreli Steel (60-grade, per kg): PKR 285 per kg\n- Naveena Steel (60-grade, per kg): PKR 280 per kg"
+  },
+  {
+    "chunk_id": "faq.txt::q_2_0",
+    "source": "faq.txt",
+    "title": "Q2: What is the difference between Falcon Cement and Lucky Cement?",
+    "text": "Q2: What is the difference between Falcon Cement and Lucky Cement?\nA: Falcon Cement (PKR 2,500/bag) is premium Ordinary Portland Cement (OPC 53-Grade equivalent) favored for rapid early strength in structural columns, beams, and high-rise RCC slabs. Lucky Cement (PKR 2,300/bag) is Pakistan's largest selling Portland cement, prized for high durability, environmental/sulfate resistance, smooth plastering, and cost-effective residential construction."
+  },
+  {
+    "chunk_id": "faq.txt::q_3_0",
+    "source": "faq.txt",
+    "title": "Q3: Which 60-grade steel should I choose: Amreli Steel or Naveena Steel?",
+    "text": "Q3: Which 60-grade steel should I choose: Amreli Steel or Naveena Steel?\nA: Both Amreli Steel (PKR 285/kg) and Naveena Steel (PKR 280/kg) meet strict ASTM A615 Grade 60 standards (60,000 psi yield strength). Amreli Steel is widely specified by structural consultants for heavy commercial and seismic-zone buildings. Naveena Steel uses advanced TMT (Thermo-Mechanically Treated) technology providing superior ductility, weldability, and corrosion resistance at PKR 5/kg savings."
+  },
+  {
+    "chunk_id": "faq.txt::q_4_0",
+    "source": "faq.txt",
+    "title": "Q4: Why should I use 60-Grade steel instead of 40-Grade steel?",
+    "text": "Q4: Why should I use 60-Grade steel instead of 40-Grade steel?\nA: Grade 60 steel offers a minimum yield strength of 60,000 psi (414 MPa) compared to 40,000 psi for Grade 40. Using Grade 60 increases earthquake safety and reduces required steel tonnage by roughly 25–30% for equivalent load capacity."
+  },
+  {
+    "chunk_id": "faq.txt::q_5_0",
+    "source": "faq.txt",
+    "title": "Q5: How do I calculate how much cement and steel I need for a roof slab?",
+    "text": "Q5: How do I calculate how much cement and steel I need for a roof slab?\nA: For a standard 5 to 6 inch RCC roof slab using a 1:2:4 concrete mix:\n- Per 100 sq. ft.: approximately 7 to 8 bags of cement (50 kg) and 90 to 110 kg of 60-grade steel.\n- For a 1,000 sq. ft. slab: approximately 75 to 80 bags of cement and ~1,000 kg (1 metric ton) of 60-grade steel.\nAlways consult your structural engineer for exact bar schedules (#3, #4, #6 bars)."
+  },
+  {
+    "chunk_id": "faq.txt::q_6_0",
+    "source": "faq.txt",
+    "title": "Q6: What are standard concrete mix ratios and curing times?",
+    "text": "Q6: What are standard concrete mix ratios and curing times?\nA: Standard mix ratios (Cement : Sand : Aggregate):\n- M15 (1:2:4): Standard residential slabs, foundations, and pathways.\n- M20 (1:1.5:3): Heavy columns, beams, and water-retaining structures.\n- Plastering (1:4 or 1:5): Brick masonry plaster.\nInitial setting time of OPC is 45–60 minutes, final setting time is ~10 hours, and moist water curing must be done continuously for 7 to 14 days for maximum strength."
+  },
+  {
+    "chunk_id": "faq.txt::q_7_0",
+    "source": "faq.txt",
+    "title": "Q7: How do I place an order on the website?",
+    "text": "Q7: How do I place an order on the website?\nA: Browse the Products Catalog, enter the required number of bags or kilograms, and click \"Add to Cart\". Review your items in the Cart, click \"Proceed to Checkout\", enter your Name, Phone Number, and Site Delivery Address, and click \"Place & Confirm Order\". You will get an order reference like #ORD-0001."
+  },
+  {
+    "chunk_id": "faq.txt::q_8_0",
+    "source": "faq.txt",
+    "title": "Q8: Do I need to pay online with a credit card?",
+    "text": "Q8: Do I need to pay online with a credit card?\nA: No. PakBuild Supply operates on Cash on Delivery (COD) and bank transfer upon site arrival so you can inspect the materials before paying."
+  },
+  {
+    "chunk_id": "faq.txt::q_9_0",
+    "source": "faq.txt",
+    "title": "Q9: How can I track my order after placing it?",
+    "text": "Q9: How can I track my order after placing it?\nA: Visit the \"Track Order\" page in the top navigation bar and enter your numeric Order ID (e.g., 1 for #ORD-0001) to view real-time status (Confirmed, Pending Delivery, Dispatched, or Delivered)."
+  },
+  {
+    "chunk_id": "faq.txt::q_10_0",
+    "source": "faq.txt",
+    "title": "Q10: How many kilograms are in 1 metric ton of steel?",
+    "text": "Q10: How many kilograms are in 1 metric ton of steel?\nA: 1 metric ton equals 1,000 kilograms (kg). At PKR 285/kg, 1 ton of Amreli Steel costs PKR 285,000. At PKR 280/kg, 1 ton of Naveena Steel costs PKR 280,000."
+  },
+  {
+    "chunk_id": "products.csv::row_1",
+    "source": "products.csv",
+    "title": "Falcon Cement",
+    "text": "Product: Falcon Cement | Category: Cement\nPrice: PKR 2500 per 50 kg bag\nSpecification: OPC 53 Grade equivalent / 50 kg bag\nDescription: Falcon Cement is premium Ordinary Portland Cement (OPC) produced by Attock Cement Pakistan Limited, known for high early and 28-day compressive strength, uniform fineness, and optimal setting time.\nApplications: Ideal for RCC columns, beams, high-rise slabs, heavy foundations, bridges, and precast concrete blocks.\nStorage & Handling: Store in a dry, elevated, moisture-free shed on wooden pallets. Stack maximum 10 bags high and use within 3 months of manufacture."
+  },
+  {
+    "chunk_id": "products.csv::row_2",
+    "source": "products.csv",
+    "title": "Lucky Cement",
+    "text": "Product: Lucky Cement | Category: Cement\nPrice: PKR 2300 per 50 kg bag\nSpecification: Premium Portland / 50 kg bag\nDescription: Lucky Cement is Pakistan's largest cement brand offering exceptional durability, low alkali content, resistance against sulfate and environmental stressors, and smooth workability.\nApplications: Recommended for residential foundations, roof slabs, masonry brickwork, interior/exterior plastering, and flooring screeds.\nStorage & Handling: Keep bags covered away from damp walls and rain. Follow FIFO (First-In, First-Out) inventory rotation on site."
+  },
+  {
+    "chunk_id": "products.csv::row_3",
+    "source": "products.csv",
+    "title": "Amreli Steel (60-grade)",
+    "text": "Product: Amreli Steel (60-grade) | Category: Steel\nPrice: PKR 285 per kg\nSpecification: ASTM A615 Grade 60 Rebars / Sold per kg\nDescription: Amreli Steels 60-Grade Deformed Rebars are manufactured from 100% pure billet using automated rolling mills, offering 60,000 psi minimum yield strength and seismic earthquake resistance.\nApplications: Engineered for heavy structural reinforcement, multi-story commercial buildings, residential RCC frames, retaining walls, and earthquake-zone structures.\nStorage & Handling: Store on elevated wooden/steel racks off the ground to prevent soil moisture rusting. Cover with waterproof tarpaulin during monsoon."
+  },
+  {
+    "chunk_id": "products.csv::row_4",
+    "source": "products.csv",
+    "title": "Naveena Steel (60-grade)",
+    "text": "Product: Naveena Steel (60-grade) | Category: Steel\nPrice: PKR 280 per kg\nSpecification: Grade 60 TMT Rebars / Sold per kg\nDescription: Naveena Steel 60-Grade rebars utilize Thermo-Mechanically Treated (TMT) Tempcore technology, delivering a tough martensitic outer surface and ductile core with superior weldability and bendability.\nApplications: Suitable for residential homes, commercial plazas, shear walls, tie-beams, and coastal/humid construction sites requiring corrosion resistance.\nStorage & Handling: Keep bundles straight on supports, separated by bar diameter (#3, #4, #5, #6, #8). Avoid direct contact with standing water or mud."
+  }
+]

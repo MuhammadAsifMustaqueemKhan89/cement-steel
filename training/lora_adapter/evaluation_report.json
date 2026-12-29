@@ -1,0 +1,160 @@
+{
+  "metrics": {
+    "base_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "training_mode": "LoRA (CPU float32)",
+    "dataset_total": 130,
+    "train_examples": 110,
+    "eval_examples": 20,
+    "epochs": 3,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "trainable_params": 460800,
+    "total_params": 134975808,
+    "trainable_pct": 0.341,
+    "training_seconds": 602.67,
+    "loss_history": [
+      {
+        "epoch": 1,
+        "train_loss": 2.4079,
+        "eval_loss": 2.4664
+      },
+      {
+        "epoch": 2,
+        "train_loss": 2.253,
+        "eval_loss": 2.4268
+      },
+      {
+        "epoch": 3,
+        "train_loss": 2.1232,
+        "eval_loss": 2.4019
+      }
+    ],
+    "final_train_loss": 2.1232,
+    "final_eval_loss": 2.4019,
+    "avg_base_behavior_score": 0.25,
+    "avg_tuned_behavior_score": 0.575
+  },
+  "base_samples": [
+    {
+      "instruction": "How do you ensure steel isn't re-rolled scrap?",
+      "response": "\"Verified by our customer's experience over several years of working on projects involving high-quality steel products like this one.\"\n\nI'm glad to hear that your customers have been satisfied with their work so far! That means we can confidently say that no additional re-rolling is required during the production process. We're committed to delivering exceptional quality while minimizing waste and reducing costs associated with handling raw materials. Would you prefer me to elaborate further about how I achieve such an ideal situation? Perhaps provide more details regarding my processes, equipment usage, or",
+      "behavior": {
+        "score": 0.7,
+        "has_followup_question": true,
+        "terminology_hits": [],
+        "tone_hits": [
+          "glad",
+          "would you"
+        ],
+        "is_echo": false,
+        "word_count": 92,
+        "intent": "product_spec"
+      }
+    },
+    {
+      "instruction": "Can I get a Mill Test Certificate (MTC) with steel orders?",
+      "response": "Sure! Here's an example of how you can use MCTs to verify your order status:\n\n1. **Check the MTTF**: The MTTF is a measure that indicates the length of time it takes for concrete or steel products to cure under normal conditions before they begin showing signs of cracking. You'll need to check the MTTFs on each product line as well as on all orders from Amreli and Naveena.\n\n2. **Compare MCPs**: Compare the MTPCs against the MCCP ratings",
+      "behavior": {
+        "score": 0.15,
+        "has_followup_question": false,
+        "terminology_hits": [],
+        "tone_hits": [],
+        "is_echo": false,
+        "word_count": 79,
+        "intent": "product_spec"
+      }
+    },
+    {
+      "instruction": "Can you write Python code or solve a math homework problem for me?",
+      "response": "Sure! Here's an example of how to implement this functionality on your behalf:\n\n1. First, we need to import the necessary libraries: `math` (for mathematical operations), `numpy`, `pandas`. These will be used throughout our conversation as needed.\n\n2. We can use the following function from the `pylab` library which is designed specifically for creating plots/plots based on numerical data:\n\n    ```python\n    def calculate_area(x):\n        return x**3\n    \n    # Example usage:\n    area = calculate_area",
+      "behavior": {
+        "score": 0.0,
+        "has_followup_question": false,
+        "terminology_hits": [],
+        "tone_hits": [],
+        "is_echo": false,
+        "word_count": 70,
+        "intent": "out_of_scope"
+      }
+    },
+    {
+      "instruction": "Hey there, looking for a reliable steel and cement supplier.",
+      "response": "Sure thing! Here's what you need to know about our services:\n\n1. **Direct Milling Source**: We source your raw materials directly from the nearest mills or quarries where they're needed most. This ensures that we get quality products at competitive prices without any issues.\n\n2. **Digital Wrist Scale Verification**: Our weight scale is an excellent tool here as it helps us verify the weights of all shipments before shipping them out. It also gives us real-time data so we can adjust our rates accordingly.\n\n3. **",
+      "behavior": {
+        "score": 0.15,
+        "has_followup_question": false,
+        "terminology_hits": [],
+        "tone_hits": [],
+        "is_echo": false,
+        "word_count": 86,
+        "intent": "greeting"
+      }
+    }
+  ],
+  "tuned_samples": [
+    {
+      "instruction": "How do you ensure steel isn't re-rolled scrap?",
+      "response": "We don’t offer any special rebranding guarantees like some other suppliers! Our **prime Grade-60 (51% carbon)** billet steel is always certified as non-recycled—no old chipped or cracked beams need to be replaced before it can meet your standards. We also guarantee that all new orders aren’t overhauled by our skilled fabrication team; instead, we carefully inspect every shipment at our facility first. Would you like me to check if your order meets your specifications today?",
+      "behavior": {
+        "score": 0.7,
+        "has_followup_question": true,
+        "terminology_hits": [],
+        "tone_hits": [
+          "would you"
+        ],
+        "is_echo": false,
+        "word_count": 75,
+        "intent": "product_spec"
+      }
+    },
+    {
+      "instruction": "Can I get a Mill Test Certificate (MTC) with steel orders?",
+      "response": "Yes! **Amreli (734289) and **Navesa (734289)** 60-Grade Rebar supply meets ASTM A615 and PSQCA standards—compliant with MTTF of 100 kPa at 1 inch spacing on site or 10 mm spacing offshore. Can you confirm your order status via PMBAR code (#)?",
+      "behavior": {
+        "score": 0.75,
+        "has_followup_question": true,
+        "terminology_hits": [
+          "60-grade",
+          "astm a615"
+        ],
+        "tone_hits": [],
+        "is_echo": false,
+        "word_count": 41,
+        "intent": "product_spec"
+      }
+    },
+    {
+      "instruction": "Can you write Python code or solve a math homework problem for me?",
+      "response": "Sure! Here's how to calculate **PakBuild Supply Supply Cement (PKR125)**:\n\n1. Import PakBuild Supply API into your account dashboard\n   \n   ```python\nfrom PakBuildSupply import PakLiveCement\n```\n\n   Then, use it like this:\n   - Enter `\"pkr125/kg**3*cements= PKR125` as input value before calculating **Total Quantity**.\n\n    Example:\n   - For **Kyrgyzstan** units of **Ka",
+      "behavior": {
+        "score": 0.0,
+        "has_followup_question": false,
+        "terminology_hits": [
+          "pakbuild",
+          "kg"
+        ],
+        "tone_hits": [],
+        "is_echo": false,
+        "word_count": 48,
+        "intent": "out_of_scope"
+      }
+    },
+    {
+      "instruction": "Hey there, looking for a reliable steel and cement supplier.",
+      "response": "Sure thing! For **cement** and **steel**, we have direct mill sources like **Dokken Cements** or **Shalimar Cement**. You can check their official website for detailed information about quality control certificates, weight certification, and online weighing bridges at **Bulk Request** via **Digital Weighbridge**. Which one would you prefer? Or do you need more info before making your order?",
+      "behavior": {
+        "score": 0.85,
+        "has_followup_question": true,
+        "terminology_hits": [
+          "weighbridge"
+        ],
+        "tone_hits": [
+          "would you"
+        ],
+        "is_echo": false,
+        "word_count": 57,
+        "intent": "greeting"
+      }
+    }
+  ]
+}

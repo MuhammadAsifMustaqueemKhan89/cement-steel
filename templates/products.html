@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Products Catalog - PakBuild Cement & Steel{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('website.index') }}" class="text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Products Catalog</li>
+        </ol>
+    </nav>
+
+    <!-- Header & Filter -->
+    <div class="row align-items-center mb-4 g-3">
+        <div class="col-md-6">
+            <h2 class="fw-bold mb-1">Product Catalog</h2>
+            <p class="text-muted mb-0">Browse certified construction materials with guaranteed fixed rates.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <div class="btn-group shadow-sm" role="group">
+                <a href="{{ url_for('website.products') }}" class="btn btn-outline-dark {% if not selected_category %}active fw-bold{% endif %}">
+                    All Items
+                </a>
+                <a href="{{ url_for('website.products', category='Cement') }}" class="btn btn-outline-dark {% if selected_category == 'Cement' %}active fw-bold{% endif %}">
+                    <i class="bi bi-box-seam me-1"></i> Cement
+                </a>
+                <a href="{{ url_for('website.products', category='Steel') }}" class="btn btn-outline-dark {% if selected_category == 'Steel' %}active fw-bold{% endif %}">
+                    <i class="bi bi-layers-fill me-1"></i> Steel (60-Grade)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="row g-4">
+        {% for product in products %}
+        <div class="col-lg-6">
+            <div class="card product-card p-3 h-100">
+                <div class="row g-0 align-items-center">
+                    <div class="col-sm-5 text-center p-3">
+                        <div class="rounded-3 p-4 bg-light d-flex flex-column align-items-center justify-content-center" style="min-height: 180px;">
+                            {% if product.category == 'Cement' %}
+                                <div class="text-warning display-4 mb-2"><i class="bi bi-stack"></i></div>
+                                <span class="badge bg-warning text-dark">{{ product.category }}</span>
+                            {% else %}
+                                <div class="text-primary display-4 mb-2"><i class="bi bi-grid-3x3"></i></div>
+                                <span class="badge bg-info text-dark">{{ product.category }} (60-Grade)</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-sm-7">
+                        <div class="card-body py-2">
+                            <span class="text-muted small fw-semibold">{{ product.grade_or_spec }}</span>
+                            <h4 class="fw-bold mb-2">
+                                <a href="{{ url_for('website.product_detail', product_id=product.id) }}" class="text-decoration-none text-dark">
+                                    {{ product.name }}
+                                </a>
+                            </h4>
+                            <p class="text-muted small mb-3">
+                                {{ product.description }}
+                            </p>
+                            
+                            <div class="d-flex align-items-baseline mb-3">
+                                <span class="price-tag me-2">PKR {{ "{:,.0f}".format(product.price) }}</span>
+                                <span class="price-unit">per {{ product.unit }}</span>
+                            </div>
+
+                            <form action="{{ url_for('website.add_to_cart') }}" method="POST">
+                                <input type="hidden" name="product_id" value="{{ product.id }}">
+                                <input type="hidden" name="next_url" value="{{ request.full_path }}">
+                                <div class="row g-2 align-items-center">
+                                    <div class="col-5">
+                                        <div class="input-group input-group-sm">
+                                            <span class="input-group-text bg-white">Qty</span>
+                                            <input type="number" name="quantity" class="form-control text-center" value="1" min="1" step="any" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-7">
+                                        <button type="submit" class="btn btn-warning btn-sm w-100 fw-semibold">
+                                            <i class="bi bi-cart-plus me-1"></i> Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Info Banner -->
+    <div class="mt-5 p-4 rounded-4 bg-white border shadow-sm">
+        <div class="row align-items-center g-3">
+            <div class="col-md-8">
+                <h5 class="fw-bold mb-1"><i class="bi bi-calculator me-2 text-warning"></i> Need Custom Tonnage or Construction Bulk Estimation?</h5>
+                <p class="text-muted small mb-0">Our platform supports any quantity in standard 50 kg cement bags and exact kilogram-level steel weights. Real-time cart calculations guarantee accurate invoices.</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="{{ url_for('website.cart') }}" class="btn btn-dark fw-semibold">
+                    <i class="bi bi-basket2 me-1"></i> View Cart & Checkout
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

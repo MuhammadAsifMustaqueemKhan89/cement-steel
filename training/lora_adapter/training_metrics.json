@@ -1,0 +1,35 @@
+{
+  "base_model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "training_mode": "LoRA (CPU float32)",
+  "dataset_total": 130,
+  "train_examples": 110,
+  "eval_examples": 20,
+  "epochs": 3,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "trainable_params": 460800,
+  "total_params": 134975808,
+  "trainable_pct": 0.341,
+  "training_seconds": 602.67,
+  "loss_history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.4079,
+      "eval_loss": 2.4664
+    },
+    {
+      "epoch": 2,
+      "train_loss": 2.253,
+      "eval_loss": 2.4268
+    },
+    {
+      "epoch": 3,
+      "train_loss": 2.1232,
+      "eval_loss": 2.4019
+    }
+  ],
+  "final_train_loss": 2.1232,
+  "final_eval_loss": 2.4019,
+  "avg_base_behavior_score": 0.25,
+  "avg_tuned_behavior_score": 0.575
+}

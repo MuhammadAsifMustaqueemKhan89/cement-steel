@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - PakBuild Cement & Steel{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('website.index') }}" class="text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('website.cart') }}" class="text-decoration-none">Cart</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Checkout</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <!-- Customer Details Form -->
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+                <div class="d-flex align-items-center mb-4">
+                    <span class="bg-warning text-dark p-2 rounded-circle me-3">
+                        <i class="bi bi-person-lines-fill fs-4"></i>
+                    </span>
+                    <div>
+                        <h4 class="fw-bold mb-0">Delivery & Customer Information</h4>
+                        <small class="text-muted">Fill in your site details to complete order registration.</small>
+                    </div>
+                </div>
+
+                <form action="{{ url_for('website.checkout') }}" method="POST">
+                    <div class="row g-3">
+                        <!-- Full Name -->
+                        <div class="col-12">
+                            <label for="customer_name" class="form-label fw-semibold">
+                                Full Name / Company / Contractor Name <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                                <input type="text" class="form-control" id="customer_name" name="customer_name" placeholder="e.g. Tariq Mehmood / Apex Builders" required>
+                            </div>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="col-12">
+                            <label for="customer_phone" class="form-label fw-semibold">
+                                Active Phone Number <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-telephone"></i></span>
+                                <input type="tel" class="form-control" id="customer_phone" name="customer_phone" placeholder="e.g. 0300-1234567" required>
+                            </div>
+                            <div class="form-text">Our logistics team will call this number prior to dispatch and unloading.</div>
+                        </div>
+
+                        <!-- Delivery Address -->
+                        <div class="col-12">
+                            <label for="delivery_address" class="form-label fw-semibold">
+                                Complete Site Delivery Address <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-geo-alt"></i></span>
+                                <textarea class="form-control" id="delivery_address" name="delivery_address" rows="3" placeholder="Plot / Sector / Scheme / Street / City (e.g., Plot 42, Sector 11-A, North Karachi, Karachi)" required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Special Instructions -->
+                        <div class="col-12">
+                            <label for="notes" class="form-label fw-semibold">
+                                Site Notes / Unloading Instructions (Optional)
+                            </label>
+                            <textarea class="form-control" id="notes" name="notes" rows="2" placeholder="e.g. Call before arrival, gate opens at 9 AM, truck accessible site"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-3 bg-light rounded-3 border">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="payment_method" id="cod" checked>
+                            <label class="form-check-label fw-bold text-dark" for="cod">
+                                <i class="bi bi-cash-stack text-success me-2"></i> Cash on Delivery (COD) / Pay upon Site Arrival
+                            </label>
+                            <p class="small text-muted mb-0 ps-1">
+                                Pay securely in cash or bank transfer once materials arrive at your construction site.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-grid">
+                        <button type="submit" class="btn btn-warning btn-lg fw-bold shadow-sm py-3">
+                            <i class="bi bi-check2-circle me-2"></i> Place & Confirm Order
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Order Review Sidebar -->
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4 order-summary-card">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">Order Review ({{ cart_items|length }} items)</h5>
+
+                <div class="list-group list-group-flush mb-3">
+                    {% for item in cart_items %}
+                    <div class="list-group-item px-0 py-3 border-bottom d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-light p-2 rounded me-2 text-center" style="width: 38px; height: 38px;">
+                                {% if item.category == 'Cement' %}
+                                    <i class="bi bi-stack text-warning"></i>
+                                {% else %}
+                                    <i class="bi bi-grid-3x3 text-primary"></i>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <span class="fw-bold d-block text-dark small">{{ item.name }}</span>
+                                <span class="text-muted small">{{ item.quantity }} x PKR {{ "{:,.0f}".format(item.unit_price) }}</span>
+                            </div>
+                        </div>
+                        <div class="text-end fw-bold text-dark">
+                            PKR {{ "{:,.2f}".format(item.subtotal) }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="d-flex justify-content-between mb-2 small text-secondary">
+                    <span>Subtotal:</span>
+                    <span class="fw-semibold text-dark">PKR {{ "{:,.2f}".format(grand_total) }}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2 small text-secondary">
+                    <span>Site Delivery:</span>
+                    <span class="badge bg-success">Standard Free Delivery</span>
+                </div>
+
+                <hr>
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fw-bold fs-5">Total Payable:</span>
+                    <span class="fw-extrabold fs-4 text-warning">PKR {{ "{:,.2f}".format(grand_total) }}</span>
+                </div>
+
+                <div class="p-3 bg-light rounded-3 small text-muted">
+                    <i class="bi bi-shield-check text-success me-1"></i>
+                    All orders are saved in our database and can be tracked anytime by your Order ID.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

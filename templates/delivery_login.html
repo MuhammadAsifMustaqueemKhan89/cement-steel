@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Delivery Department Staff Login - PakBuild{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+                <div class="bg-dark text-white p-4 text-center border-bottom border-warning border-3">
+                    <div class="display-5 text-warning mb-2"><i class="bi bi-truck"></i></div>
+                    <h4 class="fw-bold mb-1">Delivery Department Portal</h4>
+                    <p class="small text-secondary mb-0">Authorized Staff Sign-In</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form action="{{ url_for('delivery.login') }}" method="POST">
+                        <div class="mb-3">
+                            <label for="username" class="form-label fw-semibold">Staff Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-person-badge"></i></span>
+                                <input type="text" class="form-control" id="username" name="username" placeholder="Enter staff username" required autofocus>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-semibold">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-key"></i></span>
+                                <input type="password" class="form-control" id="password" name="password" placeholder="Enter staff password" required>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-warning btn-lg fw-bold shadow-sm">
+                                <i class="bi bi-box-arrow-in-right me-2"></i> Open Delivery Dashboard
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
